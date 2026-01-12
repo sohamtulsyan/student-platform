@@ -32,10 +32,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   callbacks: {
     async signIn({ user }: any) {
       // Only allow @ashoka.edu.in emails
-      if (!user.email?.endsWith('@ashoka.edu.in')) {
-        console.log(`Rejected sign-in attempt from: ${user.email}`);
-        return false;
-      }
+      // if (!user.email?.endsWith('@ashoka.edu.in')) {
+      //   console.log(`Rejected sign-in attempt from: ${user.email}`);
+      //   return false;
+      // }
 
       console.log(`Successful sign-in: ${user.email}`);
       return true;
@@ -75,7 +75,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.access = ['platform'];
         } else {
           token.role = 'user';
-          token.access = ['none']; // Default access
+          token.access = ['platform', 'organization']; // Default access
         }
 
         token.email = email;
